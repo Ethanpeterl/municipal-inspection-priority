@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A retrospective policy lab for testing inspection capacity, detection yield and geographic coverage using public Chicago inspection records.">
+  <meta name="color-scheme" content="light">
+  <title>Municipal Inspection Priority · 2025 Policy Replay</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the policy replay</a>
+  <header class="masthead">
+    <div class="wrap">
+      <a href="./" class="wordmark"><span aria-hidden="true"></span> Municipal Inspection Priority</a>
+      <nav aria-label="Page sections"><a href="#replay">Policy replay</a><a href="#evidence">Model evidence</a><a href="#study">Study design</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="kicker"><span></span> Chicago · 2025 retrospective study</p>
+        <h1 id="page-title">Which inspections go first?</h1>
+        <p>Replay 51 weeks of completed routine inspections. Compare early failure detection at fixed capacity and see how reserving slots by prior ZIP changes who gets selected.</p>
+      </div>
+      <aside class="decision">
+        <p class="kicker">Recommendation</p>
+        <h2>Start with a shadow run</h2>
+        <p>Compare the proportional policy with structured-only scoring. Check calibration and coverage on a prospective, complete roster before changing schedules.</p>
+      </aside>
+    </section>
+
+    <section id="replay" class="section-card" aria-labelledby="replay-title">
+      <div class="section-heading">
+        <h2 id="replay-title">Policy replay</h2>
+        <p>Capacity is the earliest share of each week’s completed visits. Weekly slots round up.</p>
+      </div>
+      <div class="controls" id="controls" hidden>
+        <div>
+          <label for="capacity">Weekly capacity</label>
+          <select id="capacity">
+            <option value="15">15% of visits</option>
+            <option value="25" selected>25% of visits</option>
+            <option value="40">40% of visits</option>
+            <option value="60">60% of visits</option>
+          </select>
+        </div>
+        <div>
+          <label for="policy">Priority policy</label>
+          <select id="policy">
+            <option value="combined:0">Structured + prior comments</option>
+            <option value="selected:50">Score + 50% proportional reservation</option>
+            <option value="selected:100" selected>Score + 100% proportional reservation</option>
+            <option value="structured:0">Structured fields only</option>
+            <option value="recency:0">Longest since visit</option>
+            <option value="chronological:0">Historical visit-day order</option>
+          </select>
+        </div>
+      </div>
+      <p id="loading" role="status">Loading the verified aggregate results…</p>
+      <noscript><p>Enable JavaScript to change scenarios. At roughly 25% capacity, full proportional reservation captured 627 observed failures compared with 474 in historical visit-day order, across 2,069 slots.</p></noscript>
+      <div id="results" hidden>
+        <div class="metrics" aria-live="polite" aria-atomic="true">
+          <div><span>Failures within selected slots</span><strong id="finds"></strong><small id="denominator"></small></div>
+          <div><span>Change per 100 slots</span><strong id="delta"></strong><small id="interval"></small></div>
+          <div><span>Selection gap across eligible ZIPs</span><strong id="gap"></strong><small id="gap-reference"></small></div>
+        </div>
+        <div class="replay-grid">
+          <figure class="chart" aria-labelledby="yield-title">
+            <figcaption id="yield-title">Failures per 100 slots</figcaption>
+            <div class="chart-row"><span>Historical order</span><div class="track" aria-hidden="true"><div id="baseline-bar" class="bar neutral"></div></div><strong id="baseline-value"></strong></div>
+            <div class="chart-row"><span>Selected policy</span><div class="track" aria-hidden="true"><div id="policy-bar" class="bar"></div></div><strong id="policy-value"></strong></div>
+            <div class="axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+            <p class="chart-caption">The denominator is the same number of slots for both policies.</p>
+          </figure>
+          <div class="interpretation">
+            <h3>How to read this</h3>
+            <p>Every candidate was inspected in that week. The policy changes the order within this observed set, with the same outcomes held fixed.</p>
+            <p id="cold-start"></p>
+          </div>
+        </div>
+        <details id="coverage">
+          <summary>Inspect coverage by prior ZIP</summary>
+          <p>Selection rates use the candidate’s last eligible ZIP. The gap is the highest minus lowest rate for known ZIPs with at least 100 holdout cases.</p>
+          <p id="suppression"></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Selection rates by prior ZIP">
+            <table><caption class="sr-only">Selection and failure capture rates by prior ZIP</caption><thead><tr><th scope="col">Prior ZIP</th><th scope="col">Candidates</th><th scope="col">Selected</th><th scope="col">Failures captured</th></tr></thead><tbody id="groups"></tbody></table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="evidence" class="section-card" aria-labelledby="evidence-title">
+      <div class="section-heading"><h2 id="evidence-title">Model evidence</h2><p>Fixed 2025 holdout. Models were fit in 2020–2022, calibrated in 2023 and compared on 2024 data before holdout evaluation.</p></div>
+      <div class="evidence-grid" id="model-evidence" hidden>
+        <div>
+          <h3>Discrimination and probability error</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Holdout model metrics">
+            <table><caption class="sr-only">Holdout model metrics by model</caption><thead><tr><th scope="col">Model</th><th scope="col">Average precision</th><th scope="col">Brier</th></tr></thead><tbody id="model-results"></tbody></table>
+          </div>
+          <p id="ablation" class="chart-caption"></p>
+        </div>
+        <div>
+          <h3 id="calibration-title">Probability calibration</h3>
+          <p id="calibration-note"></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Reliability bins">
+            <table><caption class="sr-only">Predicted and observed rates within probability bins</caption><thead><tr><th scope="col">Predicted</th><th scope="col">Observed</th><th scope="col">Visits</th></tr></thead><tbody id="calibration-results"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="study" class="section-card study" aria-labelledby="study-title">
+      <h2 id="study-title">Study design</h2>
+      <dl>
+        <div><dt>Decision</dt><dd>Which completed routine inspections would rise to the earliest slots at a fixed weekly capacity?</dd></div>
+        <div><dt>Inputs</dt><dd>Inspection history and prior inspector comments available at least 14 days before the week starts. ZIP is used for allocation and auditing, outside the scoring model.</dd></div>
+        <div><dt>Limits</dt><dd>The data omit the full eligible roster, required due dates, routes, inspector assignments and outcomes for uninspected establishments. Outcome and coverage estimates apply to the observed cohort under a fixed-outcome replay.</dd></div>
+      </dl>
+      <div class="resource-links"><a href="methodology.md">Read the methodology</a><a href="study.json">View aggregate results</a><a href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5/about">City dataset</a></div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p>Independent retrospective portfolio study. <a href="https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html">City of Chicago data terms</a>.</p>
+    <p>This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one’s own risk.</p>
+  </footer>
+</body>
+</html>
