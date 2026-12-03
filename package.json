@@ -1,0 +1,12 @@
+{
+  "name": "municipal-inspection-priority",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "browser-test": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.3",
+    "playwright": "1.59.1"
+  }
+}
