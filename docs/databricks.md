@@ -16,6 +16,8 @@ python -m spark_replay.replay --bundle data/spark-replay
 
 The exporter refuses a source digest that differs from the published study. Keep the three generated CSVs out of Git. They contain transient row keys, within-week weekday and coverage-group codes, scores, and outcome flags. They omit establishment identifiers, ZIP codes, and original note text.
 
+The release was fitted on Windows. The full GitHub regeneration job uses Windows and keeps the published-output comparison strict. A Linux fit reproduced the source digest but diverged on some text-model outputs, so use the Windows release environment when generating the reference bundle.
+
 ## Run in a Databricks workspace
 
 A Databricks workspace was unavailable for cloud execution. The [check notebook](../spark_replay/databricks_verify.py) calls the same [SQL](../spark_replay/policy_replay.sql) and the same comparison function as the local command.

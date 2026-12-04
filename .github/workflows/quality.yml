@@ -27,10 +27,12 @@ jobs:
       - run: npm run browser-test
   regenerate:
     if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    # The released text model was fitted on Windows. Verify against that platform.
+    runs-on: windows-2025
     env:
       OPENBLAS_NUM_THREADS: 1
       OMP_NUM_THREADS: 1
+      SPARK_LOCAL_IP: 127.0.0.1
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
