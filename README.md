@@ -4,6 +4,8 @@
 
 This decision lab replays completed Chicago inspections at a fixed weekly capacity. It tests the incremental value of earlier inspector comments and quantifies the tradeoff between early failure detection and geographic coverage. The public demo uses aggregate data.
 
+[Open the live interactive demo](https://ethanlefkowitz.com/municipal-inspection-priority/)
+
 | Result | 2025 holdout |
 | --- | ---: |
 | Routine inspections in the evaluated cohort | 8,197 across 51 weeks |
