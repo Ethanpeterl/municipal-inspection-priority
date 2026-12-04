@@ -32,6 +32,8 @@ Open [the local demonstration](http://127.0.0.1:8000). GitHub Pages can serve th
 
 ## Architecture
 
+The [Databricks replay extension](docs/databricks.md) implements the allocation logic in Spark SQL. Local Spark matched all 1,224 scenario-week selections against Python, including the exact set of visits selected. The repository includes a Databricks notebook. Native Databricks execution is pending.
+
 ```mermaid
 flowchart LR
     A[Chicago open data API] --> B[Private CSV and digest]
