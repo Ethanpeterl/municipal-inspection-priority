@@ -18,9 +18,13 @@ The exporter refuses a source digest that differs from the published study. Keep
 
 The release was fitted on Windows. The full GitHub regeneration job uses Windows and keeps the published-output comparison strict. A Linux fit reproduced the source digest but diverged on some text-model outputs, so use the Windows release environment when generating the reference bundle.
 
+## Verified in Databricks
+
+On December 3, 2026, a Databricks Free Edition serverless notebook reported Spark 4.2.0 and reproduced all **1,224 exact selections** across **8,197 scored visits**, **24 scenarios**, and **51 weeks**. The notebook read the three generated replay files from a Unity Catalog volume and ran the same SQL and comparison against Python. Model scores came from the locally fitted published model.
+
 ## Run in a Databricks workspace
 
-A Databricks workspace was unavailable for cloud execution. The [check notebook](../spark_replay/databricks_verify.py) calls the same [SQL](../spark_replay/policy_replay.sql) and the same comparison function as the local command.
+The [check notebook](../spark_replay/databricks_verify.py) calls the same [SQL](../spark_replay/policy_replay.sql) and the same comparison function as the local command.
 
 1. Add this Git repository as a Databricks Git folder and open `spark_replay/databricks_verify.py` in the workspace. [Databricks workspace module imports](https://docs.databricks.com/aws/en/files/workspace-modules)
 2. Upload `scored_holdout.csv`, `scenarios.csv`, and `expected.csv` to a directory in a Unity Catalog volume you control. [Upload files to a volume](https://docs.databricks.com/aws/en/volumes/volume-files)
